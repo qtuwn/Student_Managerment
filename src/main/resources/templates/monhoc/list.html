@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+
+<body>
+    <section>
+        <h2>Danh sách môn học</h2>
+        <a th:href="@{/monhoc/add}" class="btn btn-primary mb-3">Thêm mới</a>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Mã môn</th>
+                    <th>Tên môn</th>
+                    <th>Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="mh : ${dsMonHoc}">
+                    <td th:text="${mh.maMon}"></td>
+                    <td th:text="${mh.tenMon}"></td>
+                    <td>
+                        <a th:href="@{/monhoc/edit/{maMon}(maMon=${mh.maMon})}"
+                            class="text-primary text-decoration-none">Sửa</a> |
+                        <a th:href="@{/monhoc/delete/{maMon}(maMon=${mh.maMon})}"
+                            class="text-primary text-decoration-none"
+                            onclick="return confirm('Bạn có chắc chắn muốn xoá?')">Xoá</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+
+</html>

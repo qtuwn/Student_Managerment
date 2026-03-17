@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+
+<body>
+    <section>
+        <h2>Danh sách sinh viên</h2>
+        <a th:href="@{/sinhvien/add}" class="btn btn-primary mb-3">Thêm mới</a>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>MSSV</th>
+                    <th>Họ tên</th>
+                    <th>Ngày sinh</th>
+                    <th>Email</th>
+                    <th>Lớp</th>
+                    <th>Chức năng</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="sv : ${dsSinhVien}">
+                    <td th:text="${sv.mssv}"></td>
+                    <td th:text="${sv.hoTen}"></td>
+                    <td th:text="${#temporals.format(sv.ngaySinh, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${sv.email}"></td>
+                    <td th:text="${sv.lop != null ? sv.lop.tenLop : ''}"></td>
+                    <td>
+                        <a th:href="@{/sinhvien/edit/{mssv}(mssv=${sv.mssv})}"
+                            class="text-primary text-decoration-none">Sửa</a> |
+                        <a th:href="@{/sinhvien/delete/{mssv}(mssv=${sv.mssv})}"
+                            class="text-primary text-decoration-none"
+                            onclick="return confirm('Bạn có chắc chắn muốn xoá?')">Xoá</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+
+</html>

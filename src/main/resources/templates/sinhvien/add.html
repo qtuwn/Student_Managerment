@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+
+<body>
+    <section>
+        <h2>Thêm sinh viên mới</h2>
+        <form th:action="@{/sinhvien/add}" th:object="${sinhvien}" method="post" class="col-md-8">
+            <div class="mb-3">
+                <label class="form-label">MSSV:</label>
+                <input type="text" th:field="*{mssv}" class="form-control" required>
+                <div class="text-danger" th:if="${#fields.hasErrors('mssv')}" th:errors="*{mssv}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Họ tên:</label>
+                <input type="text" th:field="*{hoTen}" class="form-control" required>
+                <div class="text-danger" th:if="${#fields.hasErrors('hoTen')}" th:errors="*{hoTen}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Ngày sinh:</label>
+                <input type="date" th:field="*{ngaySinh}" class="form-control" required>
+                <div class="text-danger" th:if="${#fields.hasErrors('ngaySinh')}" th:errors="*{ngaySinh}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email:</label>
+                <input type="email" th:field="*{email}" class="form-control" required>
+                <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Lớp:</label>
+                <select th:field="*{lop.maLop}" class="form-select">
+                    <option value="">-- Chọn lớp --</option>
+                    <option th:each="l : ${dsLop}" th:value="${l.maLop}" th:text="${l.tenLop}"></option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Môn học:</label>
+                <div th:each="mh : ${dsMonHoc}" class="form-check">
+                    <input type="checkbox" th:value="${mh.maMon}" th:name="monHocIds" class="form-check-input">
+                    <label th:text="${mh.tenMon}" class="form-check-label"></label>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success">Lưu lại</button>
+            <a th:href="@{/sinhvien}" class="btn btn-secondary">Hủy</a>
+        </form>
+    </section>
+</body>
+
+</html>

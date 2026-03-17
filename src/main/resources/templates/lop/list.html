@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(~{::section})}">
+<body>
+<section>
+    <h2>Danh sách lớp</h2>
+    <a th:href="@{/lop/add}" class="btn btn-primary mb-3">Thêm mới</a>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Mã lớp</th>
+            <th>Tên lớp</th>
+            <th>Chức năng</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${dsLop}">
+            <td th:text="${l.maLop}"></td>
+            <td th:text="${l.tenLop}"></td>
+            <td>
+                <a th:href="@{/lop/edit/{id}(id=${l.maLop})}" class="text-primary text-decoration-none">Sửa</a> |
+                <a th:href="@{/lop/delete/{id}(id=${l.maLop})}" class="text-primary text-decoration-none"
+                   onclick="return confirm('Bạn có chắc chắn muốn xoá?')">Xoá</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>
