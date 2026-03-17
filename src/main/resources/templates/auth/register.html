@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng kí - Quản lý sinh viên</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .register-container {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+        .register-container h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: bold;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            font-weight: 500;
+            color: #555;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .form-control {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px 15px;
+            width: 100%;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.1);
+        }
+        .form-text {
+            font-size: 0.875rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        .btn-register {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+        .btn-register:hover {
+            transform: translateY(-2px);
+            color: white;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        .alert {
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+<div class="register-container">
+    <div class="logo">🎓 HUTECH</div>
+    <h1>Đăng Kí</h1>
+
+    <!-- Hiển thị thông báo lỗi -->
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <!-- Hiển thị thông báo thành công -->
+    <div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle"></i> <span th:text="${message}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <form method="post" th:action="@{/auth/register}" th:object="${user}">
+        <div class="form-group">
+            <label for="username">Tên đăng nhập <span style="color: red;">*</span></label>
+            <input type="text" class="form-control" id="username" name="username" 
+                   placeholder="Nhập tên đăng nhập (3-50 ký tự)" required 
+                   th:value="${user.username}">
+            <small class="form-text">Tên đăng nhập phải có ít nhất 3 ký tự</small>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email <span style="color: red;">*</span></label>
+            <input type="email" class="form-control" id="email" name="email" 
+                   placeholder="Nhập email" required 
+                   th:value="${user.email}">
+            <small class="form-text">Vui lòng nhập email hợp lệ</small>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mật khẩu <span style="color: red;">*</span></label>
+            <input type="password" class="form-control" id="password" name="password" 
+                   placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)" required>
+            <small class="form-text">Mật khẩu phải có ít nhất 6 ký tự</small>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Xác nhận mật khẩu <span style="color: red;">*</span></label>
+            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
+                   placeholder="Nhập lại mật khẩu" required>
+            <small class="form-text" id="passwordMatch" style="color: red; display: none;">Mật khẩu không khớp!</small>
+        </div>
+
+        <button type="submit" class="btn-register" id="submitBtn">Đăng Kí</button>
+    </form>
+
+    <div class="login-link">
+        Đã có tài khoản? <a th:href="@{/auth/login}">Đăng nhập tại đây</a>
+    </div>
+</div>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+<script>
+    // Kiểm tra mật khẩu khớp
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const passwordMatch = document.getElementById('passwordMatch');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function checkPasswordMatch() {
+        if (password.value !== confirmPassword.value) {
+            passwordMatch.style.display = 'block';
+            submitBtn.disabled = true;
+        } else {
+            passwordMatch.style.display = 'none';
+            submitBtn.disabled = false;
+        }
+    }
+
+    password.addEventListener('change', checkPasswordMatch);
+    confirmPassword.addEventListener('keyup', checkPasswordMatch);
+</script>
+</body>
+</html>

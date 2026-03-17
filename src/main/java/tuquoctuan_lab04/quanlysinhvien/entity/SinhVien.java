@@ -36,6 +36,10 @@ public class SinhVien {
         @JoinColumn(name = "MaLop", referencedColumnName = "MaLop", foreignKey = @ForeignKey(name = "FK_SINHVIEN_LOP"))
         private Lop lop;
 
+        @OneToOne(fetch = FetchType.LAZY)
+        @JoinColumn(name = "UserId", referencedColumnName = "UserId", foreignKey = @ForeignKey(name = "FK_SINHVIEN_USER"))
+        private User user;
+
         @ManyToMany(fetch = FetchType.LAZY)
         @JoinTable(name = "SinhVien_MonHoc", joinColumns = { @JoinColumn(name = "MSSV") }, inverseJoinColumns = {
                         @JoinColumn(name = "MaMon") })

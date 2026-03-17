@@ -5,16 +5,46 @@
     <title>HUTECH - Quản lý sinh viên</title>
     <!-- ✅ Đảm bảo đường dẫn đúng -->
     <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <style>
+        .navbar-user {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-info {
+            color: white;
+            font-size: 0.9rem;
+        }
+        .user-info strong {
+            color: #ffc107;
+        }
+    </style>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="#">HUTECH</a>
-        <div class="navbar-nav">
-            <a class="nav-link" th:href="@{/}">Trang chủ</a>
-            <a class="nav-link" th:href="@{/lop}">Quản lý Lớp</a>
-            <a class="nav-link" th:href="@{/monhoc}">Quản lý Môn học</a>
-            <a class="nav-link" th:href="@{/sinhvien}">Quản lý Sinh viên</a>
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">🎓 HUTECH</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="navbar-nav">
+                <a class="nav-link" th:href="@{/}">Trang chủ</a>
+                <a class="nav-link" th:href="@{/lop}">Quản lý Lớp</a>
+                <a class="nav-link" th:href="@{/monhoc}">Quản lý Môn học</a>
+                <a class="nav-link" th:href="@{/sinhvien}">Quản lý Sinh viên</a>
+            </div>
+            <div class="navbar-user">
+                <div class="user-info" th:if="${session.username}">
+                    Xin chào, <strong th:text="${session.username}"></strong>
+                </div>
+                <small th:if="${session.role}" style="color: #ffc107;">
+                    <span class="badge" th:classappend="${session.role == 'ADMIN' ? 'bg-danger' : 'bg-info'}" 
+                          th:text="${session.role}"></span>
+                </small>
+                <a class="btn btn-outline-light btn-sm" th:href="@{/auth/logout}">Đăng xuất</a>
+            </div>
         </div>
     </div>
 </nav>
